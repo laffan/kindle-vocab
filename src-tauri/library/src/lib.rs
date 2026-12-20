@@ -1,3 +1,4 @@
+pub mod definitions;
 use rusqlite::{params, Connection, OpenFlags};
 use std::{
     collections::HashSet,
@@ -14,6 +15,7 @@ pub struct Word {
     pub time: i64,
     pub usage: String,
     pub book: String,
+    pub definition: Option<String>,
 }
 
 pub fn detect() -> Vec<PathBuf> {
@@ -48,14 +50,16 @@ fn open(dir: &Path) -> Result<Connection> {
     let db = Connection::open(dir.join("library.sqlite"))?;
     db.execute_batch(
         "CREATE TABLE IF NOT EXISTS entries(
- word TEXT, lang TEXT, stamp INTEGER, usage TEXT, book TEXT, PRIMARY KEY(word,lang))",
+ word TEXT, lang TEXT, stamp INTEGER, usage TEXT, book TEXT, PRIMARY KEY(word,lang));
+ CREATE TABLE IF NOT EXISTS definitions(word TEXT,lang TEXT,definition TEXT NOT NULL,PRIMARY KEY(word,lang));
+ CREATE TABLE IF NOT EXISTS preferences(id INTEGER PRIMARY KEY,provider TEXT,model TEXT)",
     )?;
     Ok(db)
 }
 pub fn list(dir: &Path) -> Result<Vec<Word>> {
     let db = open(dir)?;
     let mut query = db.prepare(
-        "SELECT word,lang,stamp,usage,book FROM entries ORDER BY stamp DESC,word COLLATE NOCASE",
+        "SELECT word,lang,stamp,usage,book,definition FROM entries LEFT JOIN definitions USING(word,lang) ORDER BY stamp DESC,word COLLATE NOCASE",
     )?;
     let rows = query.query_map([], |r| {
         Ok(Word {
@@ -64,6 +68,7 @@ pub fn list(dir: &Path) -> Result<Vec<Word>> {
             time: r.get(2)?,
             usage: r.get(3)?,
             book: r.get(4)?,
+            definition: r.get(5)?,
         })
     })?;
     Ok(rows.collect::<rusqlite::Result<_>>()?)

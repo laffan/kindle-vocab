@@ -33,6 +33,34 @@ async fn choose(app: State<'_, App>) -> Result<Option<usize>, String> {
         .map(Some)
         .map_err(|e| e.to_string())
 }
+#[tauri::command]
+async fn settings(app: State<'_, App>) -> Result<(String, String), String> {
+    library::definitions::settings(&app.dir)
+}
+
+#[tauri::command]
+async fn save_settings(
+    app: State<'_, App>,
+    provider: String,
+    model: String,
+    key: String,
+) -> Result<(), String> {
+    let dir = app.dir.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        library::definitions::save(&dir, &provider, &model, &key)
+    })
+    .await
+    .map_err(|_| "Could not save settings.")?
+}
+
+#[tauri::command]
+async fn define(app: State<'_, App>) -> Result<usize, String> {
+    let dir = app.dir.clone();
+    tauri::async_runtime::spawn_blocking(move || library::definitions::define(&dir))
+        .await
+        .map_err(|_| "Could not generate definitions.")?
+}
+
 fn main() {
     tauri::Builder::default()
         .setup(|app| {
@@ -42,7 +70,14 @@ fn main() {
             });
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![words, scan, choose])
+        .invoke_handler(tauri::generate_handler![
+            words,
+            scan,
+            choose,
+            settings,
+            save_settings,
+            define
+        ])
         .run(tauri::generate_context!())
         .expect("Could not start Kindle Vocab");
 }

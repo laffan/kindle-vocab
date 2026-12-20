@@ -28,3 +28,16 @@ time { float:right }
 article p { margin:6px 0 2px; color:#394b45 }
 article { overflow-wrap:anywhere }
 @media(max-width:760px){ section:has(input:not([hidden])) h1 { width:75% } input { flex:1 } }
+dialog { width:min(420px,92%); border:1px solid #dedfd6; border-radius:18px; padding:26px; color:inherit; background:#fbfaf6 }
+dialog::backdrop { background:#172d2659 }
+dialog h2 { margin:0 }
+label { display:block; margin:16px 0 6px; font-weight:600 }
+dialog input,dialog select { width:100%; margin-top:6px }
+dialog small { margin:0 }
+footer { display:flex; justify-content:flex-end; gap:10px; margin-top:22px }
+#save { color:white; background:#235747 }
+#error { color:#983f2b }
+#progress { color:#607169 }
+#progress span:not(:empty) { display:inline-block; margin-bottom:12px }
+.definition { color:#203830; font-size:16px }
+@media(max-width:760px){ header { padding-inline:3%; gap:7px; font-size:15px } }

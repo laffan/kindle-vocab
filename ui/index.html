@@ -9,9 +9,11 @@
   <img src="book.svg" width="32" alt="">Kindle Vocab
   <span id="device">Checking for Kindle…</span>
   <button id="import">Import file</button>
+  <button id="settings">Settings</button>
 </header>
 <main>
   <p id="notice" role="status"></p>
+  <div id="progress" role="status"><span></span> <button hidden id="retry">Retry</button></div>
   <section>
     <h1>Vocabulary</h1><span id="count"></span>
     <input type="search" aria-label="Search words and books" placeholder="Search words or books">
@@ -35,4 +37,28 @@
   </div>
   <div id="list"></div>
 </main>
+<dialog aria-labelledby="title">
+  <form>
+    <h2 id="title">Settings</h2>
+    <label>Word definitions
+      <select id="provider">
+        <option value="">Off</option>
+        <option value="openai">OpenAI</option>
+        <option value="anthropic">Anthropic</option>
+      </select>
+    </label>
+    <div id="credentials" hidden>
+      <label>Model<select id="model"></select></label>
+      <input id="custom" aria-label="Custom model ID" placeholder="Model ID" hidden>
+      <label>API key<input type="password" id="key" autocomplete="off" placeholder="Leave blank to reuse saved key"></label>
+      <small>Keys are saved separately in your system credential store.</small>
+      <p>Saving sends words and language codes for missing definitions now and after each import. Definitions are in English. API charges may apply.</p>
+    </div>
+    <p role="alert" id="error"></p>
+    <footer>
+      <button type="button" id="cancel">Cancel</button>
+      <button id="save">Save settings</button>
+    </footer>
+  </form>
+</dialog>
 </html>
