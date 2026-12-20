@@ -1,0 +1,7 @@
+node_modules/
+target/
+gen/
+.DS_Store
+
+src-tauri/icons/*
+!src-tauri/icons/icon.*

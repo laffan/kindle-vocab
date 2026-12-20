@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Kindle Vocab",
+  "version": "0.1.0",
+  "identifier": "com.laffan.kindlevocab",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "Kindle Vocab", "width": 980, "height": 720, "minWidth": 620, "minHeight": 500 }],
+    "security": { "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data:" }
+  },
+  "bundle": { "active": true, "icon": ["icons/icon.png","icons/icon.ico","icons/icon.icns"] }
+}

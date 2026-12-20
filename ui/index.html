@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kindle Vocab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<header>
+  <img src="book.svg" width="32" alt="">Kindle Vocab
+  <span id="device">Checking for Kindle…</span>
+  <button id="import">Import file</button>
+</header>
+<main>
+  <p id="notice" role="status"></p>
+  <section>
+    <h1>Vocabulary</h1><span id="count"></span>
+    <input type="search" aria-label="Search words and books" placeholder="Search words or books">
+    <select aria-label="Sort words"><option>Newest first</option><option>A to Z</option></select>
+  </section>
+  <div id="empty" hidden>
+    <svg width="156" height="132" viewBox="0 0 156 132" aria-hidden="true">
+      <circle cx="78" cy="66" r="62" fill="#e6ede5"/>
+      <g transform="rotate(-9 78 66)" stroke="#244f43" stroke-width="2.5">
+        <rect x="41" y="18" width="74" height="98" rx="8" fill="#fffef9"/>
+        <rect x="48" y="25" width="60" height="77" rx="3" fill="#f8f6ed"/>
+        <path d="M58 72h39m-39 8h39m-39 8h25" stroke-linecap="round" opacity=".55"/>
+        <circle cx="78" cy="109" r="1"/>
+        <text x="57" y="61" stroke="none" fill="#244f43" font-family="Georgia,serif" font-size="32">Aa</text>
+        <path d="M91 18v26l7-6 7 6V18Z" fill="#efa564"/>
+      </g>
+    </svg>
+    <h2>Connect your Kindle</h2>
+    <p>Plug in your Kindle via USB. Your Vocabulary Builder<br>words will appear here automatically.</p>
+    <button id="manual">Choose vocab.db</button>
+  </div>
+  <div id="list"></div>
+</main>
+</html>
